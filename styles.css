@@ -582,3 +582,43 @@ body {
     animation-duration: .01ms !important;
   }
 }
+
+/* ---------- 滑音遊戲（麥克風版） ---------- */
+.glide-track { height: 190px; }
+#glide-canvas { display: block; width: 100%; height: 100%; }
+
+.game-steps { margin: 0 0 16px; padding-left: 18px; color: #696571; font-size: 11px; line-height: 2; max-width: 300px; }
+
+.glide-slopes { display: flex; flex-wrap: wrap; gap: 6px; margin: 13px 0 0; padding: 0; border: 0; }
+.glide-slopes label { cursor: pointer; }
+.glide-slopes input { position: absolute; opacity: 0; pointer-events: none; }
+.glide-slopes span { display: inline-block; padding: 6px 11px; border-radius: 20px; border: 1px solid #e5e0f2; background: #fff; color: #696571; font-size: 10px; font-weight: 700; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.glide-slopes input:checked + span { background: #7964d9; border-color: #7964d9; color: #fff; }
+.glide-slopes input:focus-visible + span { outline: 3px solid #8a73f1; outline-offset: 3px; }
+.glide-slopes input:disabled + span { opacity: .55; cursor: not-allowed; }
+
+.glide-readout { margin-top: 12px; font-size: 10px; }
+.glide-readout strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.glide-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+.glide-scores[hidden] { display: none; }
+.glide-scores div { background: #f5f2fd; border-radius: 9px; padding: 9px 12px; }
+.glide-scores small { display: block; color: #8e8994; font-size: 9px; }
+.glide-scores strong { color: #5a4ba8; font-size: 19px; font-variant-numeric: tabular-nums; }
+
+.glide-message { margin: 12px 0 0; min-height: 3.6em; color: #4b4754; font-size: 11px; line-height: 1.8; }
+
+.glide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 10px; }
+.glide-actions .button { min-height: 42px; gap: 8px; font-size: 11px; }
+.button:disabled { opacity: .6; cursor: default; transform: none; box-shadow: none; }
+.button-ghost { background: #fff; color: #5a4ba8; border: 1px solid #d9d2f1; }
+.text-button[hidden] { display: none; }
+.text-button:disabled { opacity: .5; cursor: default; }
+
+.demo-chip.is-live { background: #e8f3b9; color: #55681c; }
+.demo-chip.is-live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #8fb53a; vertical-align: 1px; }
+
+@media (max-width: 650px) {
+  .glide-track { height: 170px; }
+  .glide-actions .button { flex: 1 1 auto; }
+}

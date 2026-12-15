@@ -28,21 +28,7 @@ document.querySelectorAll("[data-notice]").forEach((button) => {
   button.addEventListener("click", () => showNotice(button.dataset.notice));
 });
 
-const glideSlider = document.querySelector("#glide-slider");
-const glideMarker = document.querySelector("#glide-marker");
-const glideNote = document.querySelector("#glide-note");
-
-function updateGlide() {
-  const value = Number(glideSlider.value);
-  glideMarker.style.left = `${value}%`;
-  glideNote.textContent = value < 34 ? "低音附近" : value > 66 ? "高音附近" : "中音附近";
-}
-
-glideSlider.addEventListener("input", updateGlide);
-document.querySelector("#reset-glide").addEventListener("click", () => {
-  glideSlider.value = "50";
-  updateGlide();
-});
+// 滑音遊戲在 glide.js，音高偵測在 pitch.js
 
 const songFile = document.querySelector("#song-file");
 const fileName = document.querySelector("#file-name");

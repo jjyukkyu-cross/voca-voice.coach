@@ -10,6 +10,8 @@
     <meta name="theme-color" content="#f7f5ef" />
     <title>voca. — 把喜歡的歌，唱成自己的聲音</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="pitch.js" defer></script>
+    <script src="glide.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -146,31 +148,44 @@
       <section class="play-section section-wrap" id="glide">
         <div class="play-heading">
           <div><p class="eyebrow"><span class="eyebrow-dot"></span> 玩著玩著就熟了</p><h2>讓音高，<span class="highlight">變成一場小遊戲。</span></h2></div>
-          <p>用眼睛跟著音符走，再用自己的聲音試試看。沒有分數壓力，只有多一點點熟悉。</p>
+          <p>看得見自己的音高，就知道聲音往哪裡走。沒有分數壓力，只有多一點點熟悉。</p>
         </div>
         <div class="game-card">
           <div class="game-intro">
             <span class="game-sticker" aria-hidden="true">♪</span>
-            <p class="game-kicker">滑音小練習 <span>互動示範</span></p>
-            <h3>陪音符坐上<br />上上下下的溜滑梯</h3>
-            <p>拖曳滑桿看看音高怎麼變化。這是視覺示範，不會播放或辨識你的聲音。</p>
-            <button class="text-button" type="button" id="reset-glide">重新開始 <span aria-hidden="true">↺</span></button>
+            <p class="game-kicker">滑音小練習 <span>用聲音玩</span></p>
+            <h3>用你的聲音，<br />帶小球滑過溜滑梯</h3>
+            <p>用「嗚—」從低音連續滑到高音，小球會跟著你的音高上下移動。中間不斷、不跳，就是在練習讓聲帶像橡皮筋一樣自然拉長。</p>
+            <ol class="game-steps">
+              <li>開啟麥克風，哼一個舒服的音當起點</li>
+              <li>發出聲音，小球就出發</li>
+              <li>貼著斜坡滑到終點，看看哪裡斷掉</li>
+            </ol>
+            <button class="text-button" type="button" id="glide-stop" hidden>關閉麥克風 <span aria-hidden="true">✕</span></button>
           </div>
           <div class="glide-demo">
-            <div class="glide-demo-top"><span>音高小地圖</span><span class="demo-chip">不會錄音</span></div>
-            <div class="glide-track" aria-hidden="true">
-              <div class="track-lines"><i></i><i></i><i></i><i></i><i></i></div>
-              <svg viewBox="0 0 500 190" preserveAspectRatio="none">
-                <path class="track-path-shadow" d="M0 145 C60 145 65 108 125 108 S190 48 250 48 S315 112 375 112 S440 56 500 56" />
-                <path class="track-path" d="M0 145 C60 145 65 108 125 108 S190 48 250 48 S315 112 375 112 S440 56 500 56" />
-              </svg>
-              <div class="glide-marker" id="glide-marker"><span></span></div>
-              <span class="track-note note-low">低</span><span class="track-note note-mid">中</span><span class="track-note note-high">高</span>
+            <div class="glide-demo-top"><span>音高小地圖</span><span class="demo-chip" id="glide-status">麥克風未開啟</span></div>
+            <fieldset class="glide-slopes">
+              <legend class="sr-only">選擇斜坡</legend>
+              <label><input type="radio" name="glide-slope" value="up" checked /><span>小上坡</span></label>
+              <label><input type="radio" name="glide-slope" value="hill" /><span>小山丘</span></label>
+              <label><input type="radio" name="glide-slope" value="big" /><span>八度大滑梯</span></label>
+            </fieldset>
+            <div class="glide-track">
+              <canvas id="glide-canvas" role="img" aria-label="音高斜坡與小球。小球的高度代表你現在唱的音高。"></canvas>
             </div>
-            <label class="sr-only" for="glide-slider">調整示範音高</label>
-            <input id="glide-slider" class="glide-slider" type="range" min="0" max="100" value="50" />
-            <div class="glide-readout"><span>現在看到的音高</span><strong id="glide-note">中音附近</strong></div>
-            <p class="demo-disclaimer">示意動畫，不會播放音訊，也不會判斷你的音準。</p>
+            <div class="glide-readout"><span>你現在的音</span><strong id="glide-note">—</strong></div>
+            <div class="glide-scores" id="glide-scores" hidden>
+              <div><small>貼合度</small><strong id="glide-accuracy">—</strong></div>
+              <div><small>滑順度</small><strong id="glide-smoothness">—</strong></div>
+            </div>
+            <p class="glide-message" id="glide-message" role="status" aria-live="polite">按「開啟麥克風開始」，用聲音讓小球滑過斜坡。不確定要唱什麼？先按「聽示範」。</p>
+            <div class="glide-actions">
+              <button class="button button-dark" type="button" id="glide-start">開啟麥克風開始</button>
+              <button class="button button-ghost" type="button" id="glide-demo">聽示範</button>
+              <button class="text-button" type="button" id="glide-recal" hidden>重新找起始音</button>
+            </div>
+            <p class="demo-disclaimer">聲音只在你的瀏覽器內即時計算音高，不會錄下，也不會上傳。建議戴耳機。</p>
           </div>
         </div>
       </section>
