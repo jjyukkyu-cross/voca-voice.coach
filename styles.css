@@ -622,3 +622,27 @@ body {
   .glide-track { height: 170px; }
   .glide-actions .button { flex: 1 1 auto; }
 }
+
+/* ---------- 我的進步：雷達圖、軌跡、徽章 ---------- */
+.radar-wrap { height: 250px; }
+.radar-text { fill: #6f6a78; font-size: 10px; font-weight: 700; }
+.radar-value { fill: #5a4ba8; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.progress-trend-row { display: flex; align-items: center; gap: 12px; padding: 6px 0 10px; color: #8e8796; font-size: 9px; font-weight: 700; }
+.progress-trend-row svg { flex: 1; height: 44px; overflow: visible; }
+.trend-base { stroke: #f0edf1; stroke-width: 1; }
+.trend-line { fill: none; stroke: #b9acec; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.trend-dot { fill: #b9acec; }
+.trend-dot.is-last { fill: #fff; stroke: #7964d9; stroke-width: 2; }
+
+.progress-card-footer { font-size: 10px; gap: 12px; }
+.progress-card-footer .text-button { font-size: 9px; color: #a09ba4; white-space: nowrap; }
+
+.badge-row { gap: 8px; }
+.achievement-badge { padding: 8px 11px; }
+.achievement-badge strong { font-size: 10px; }
+.achievement-badge small { font-size: 8px; }
+.achievement-badge.is-locked { background: rgba(255,255,255,.38); }
+.achievement-badge.is-locked > i { background: #e4dff2; color: #a69fbb; }
+.achievement-badge.is-locked strong { color: #8a8494; }
+.progress-link { display: inline-block; margin-top: 18px; }

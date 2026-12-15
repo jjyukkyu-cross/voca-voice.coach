@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="pitch.js" defer></script>
     <script src="glide.js" defer></script>
+    <script src="progress.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -226,22 +227,20 @@
           <div class="progress-copy">
             <p class="eyebrow"><span class="eyebrow-dot"></span> 進步，值得被看見</p>
             <h2>每一點努力，<br /><span class="highlight">都有自己的形狀。</span></h2>
-            <p>雷達圖、徽章和練習軌跡，陪你回頭看看走了多遠。這些是介面示意；目前不會記錄個人練習。</p>
-            <div class="badge-row"><span class="achievement-badge"><i>✳</i><span><strong>初次開嗓</strong><small>練習徽章示意</small></span></span><span class="achievement-badge"><i class="badge-yellow">↗</i><span><strong>音高探索家</strong><small>練習徽章示意</small></span></span></div>
+            <p>每次玩完滑音小練習，成績會變成雷達圖上的一個形狀，達成條件就解鎖徽章。紀錄只存在這台裝置的瀏覽器裡，不會上傳。</p>
+            <div class="badge-row" id="badge-row" aria-label="徽章"></div>
+            <a class="lesson-link progress-link" href="#glide">去練一次滑音 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="progress-card">
-            <div class="progress-card-head"><div><strong>我的練習雷達</strong><small>範例圖表 · 非個人測量</small></div><span class="period-pill">示意</span></div>
+            <div class="progress-card-head"><div><strong>我的練習雷達</strong><small id="progress-sub">完成一次滑音練習，這裡就會出現你的圖</small></div><span class="period-pill" id="progress-pill">尚無紀錄</span></div>
             <div class="radar-wrap">
-              <div class="radar-label radar-top">音準</div><div class="radar-label radar-right">呼吸</div><div class="radar-label radar-bottom-right">穩定</div><div class="radar-label radar-bottom-left">共鳴</div><div class="radar-label radar-left">節奏</div>
-              <svg class="radar-chart" viewBox="0 0 280 230" role="img" aria-label="音準、呼吸、穩定、共鳴、節奏的示意雷達圖">
-                <polygon points="140,28 222,88 191,185 89,185 58,88" class="radar-grid"></polygon>
-                <polygon points="140,53 202,98 178,171 102,171 78,98" class="radar-grid"></polygon>
-                <polygon points="140,78 181,108 165,156 115,156 99,108" class="radar-grid"></polygon>
-                <path d="M140 38 L205 99 L170 154 L107 164 L89 98 Z" class="radar-data"></path>
-                <circle cx="140" cy="38" r="4" class="radar-dot"></circle><circle cx="205" cy="99" r="4" class="radar-dot"></circle><circle cx="170" cy="154" r="4" class="radar-dot"></circle><circle cx="107" cy="164" r="4" class="radar-dot"></circle><circle cx="89" cy="98" r="4" class="radar-dot"></circle>
-              </svg>
+              <svg class="radar-chart" id="radar-chart" viewBox="0 0 280 250" role="img" aria-label="練習雷達圖：還沒有紀錄"></svg>
             </div>
-            <div class="progress-card-footer"><span><i></i> 練習軌跡示意</span><span>一點一滴，都是進步</span></div>
+            <div class="progress-trend-row">
+              <span>進步軌跡</span>
+              <svg id="progress-trend" viewBox="0 0 240 44" aria-hidden="true"></svg>
+            </div>
+            <div class="progress-card-footer"><span id="progress-summary" role="status">還沒有練習紀錄</span><button class="text-button" type="button" id="progress-clear" hidden>清除紀錄</button></div>
           </div>
         </div>
       </section>

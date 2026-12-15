@@ -46,12 +46,14 @@
    */
   function scoreRun(samples, slope) {
     const total = samples.length;
-    const result = { accuracy: 0, smoothness: 0, voicedRatio: 0, meanDiff: 0, breaks: [] };
+    // spread = 偏差的起伏程度（半音）；reach = 穩穩滑到的最高位置（半音）
+    const result = { accuracy: 0, smoothness: 0, voicedRatio: 0, meanDiff: 0, spread: 0, reach: 0, breaks: [] };
     if (!total) return result;
 
     let voiced = 0;
     let onTrack = 0;
     let diffSum = 0;
+    let diffSquares = 0;
     let prev = null; // 上一個有聲音的取樣
     let lastBreakT = -1;
 
@@ -66,7 +68,11 @@
       const diff = s.semis - targetAt(slope, s.t);
       voiced += 1;
       diffSum += diff;
-      if (Math.abs(diff) <= TOLERANCE) onTrack += 1;
+      diffSquares += diff * diff;
+      if (Math.abs(diff) <= TOLERANCE) {
+        onTrack += 1;
+        result.reach = Math.max(result.reach, targetAt(slope, s.t));
+      }
 
       if (prev) {
         const silentFor = (s.t - prev.t) * slope.seconds;
@@ -79,6 +85,7 @@
     result.voicedRatio = voiced / total;
     result.accuracy = Math.round((onTrack / total) * 100);
     result.meanDiff = voiced ? diffSum / voiced : 0;
+    result.spread = voiced ? Math.sqrt(Math.max(0, diffSquares / voiced - result.meanDiff * result.meanDiff)) : 0;
     result.smoothness = Math.max(0, Math.min(100, Math.round(result.voicedRatio * 100 - result.breaks.length * 15)));
     return result;
   }
