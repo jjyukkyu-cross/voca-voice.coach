@@ -13,6 +13,7 @@
     <script src="pitch.js" defer></script>
     <script src="glide.js" defer></script>
     <script src="progress.js" defer></script>
+    <script src="theory.js" defer></script>
     <script src="guide.js" defer></script>
     <script src="diagnose.js" defer></script>
     <script src="song.js" defer></script>
@@ -120,7 +121,7 @@
             <p class="lesson-tag">聽見音高</p>
             <h3>找到那個<br />「剛剛好」的音</h3>
             <p class="lesson-description">跟著看得見的旋律線哼唱，慢慢分辨音高，唱準不再只是猜感覺。</p>
-            <a class="lesson-link" href="#glide">試試音高練習 <span aria-hidden="true">↗</span></a>
+            <a class="lesson-link" href="#theory">認識音名與唱名 <span aria-hidden="true">↗</span></a>
             <div class="mini-staff" aria-hidden="true"><span></span><span></span><span></span><span></span><b>♪</b></div>
           </article>
           <article class="lesson-card lesson-mint">
@@ -130,6 +131,90 @@
             <p class="lesson-description">了解高音、低音的感覺，學會用舒服的方式唱出每一句歌。</p>
             <a class="lesson-link" href="#guide" data-guide-open="mix">認識換聲與混聲 <span aria-hidden="true">↗</span></a>
             <div class="range-illustration" aria-hidden="true"><span></span><i>低</i><i>高</i></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="theory-section section-wrap" id="theory">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> 樂理小教室</p>
+            <h2>先認識每個音，<br /><span class="highlight">叫什麼名字。</span></h2>
+          </div>
+          <p class="section-intro">不用會看五線譜。點一點下面的鋼琴，聽聽每個鍵的聲音，認識音名、唱名，還有常聽到的「八度」「半音」「key」是什麼意思。</p>
+        </div>
+
+        <div class="piano-card">
+          <div class="piano-toolbar">
+            <fieldset class="piano-labels">
+              <legend>琴鍵上顯示</legend>
+              <label><input type="radio" name="piano-labels" value="both" checked /><span>音名＋唱名</span></label>
+              <label><input type="radio" name="piano-labels" value="letter" /><span>只看音名</span></label>
+              <label><input type="radio" name="piano-labels" value="solfege" /><span>只看唱名</span></label>
+              <label><input type="radio" name="piano-labels" value="none" /><span>都不顯示</span></label>
+            </fieldset>
+            <button class="button button-ghost" type="button" id="piano-home">回到中央 C</button>
+          </div>
+          <div class="piano-scroll" id="piano-scroll" tabindex="0" role="group" aria-label="88 鍵鋼琴，可以左右捲動">
+            <div class="piano" id="piano"></div>
+          </div>
+          <p class="piano-scroll-hint">← 往左是低音　｜　左右滑動可以看到全部 88 個鍵　｜　往右是高音 →</p>
+          <div class="piano-readout" aria-live="polite">
+            <div><small>音名</small><strong id="piano-name">C4</strong></div>
+            <div><small>唱名</small><strong id="piano-solfege">Do</strong></div>
+            <div><small>頻率</small><strong id="piano-hz">261.6 Hz</strong></div>
+            <p id="piano-hint"></p>
+          </div>
+          <div class="piano-mic">
+            <button class="button button-dark" type="button" id="piano-mic" aria-pressed="false">用我的聲音找音</button>
+            <p id="piano-mic-status" role="status">開啟麥克風後哼一個音，對應的琴鍵會亮起來。</p>
+          </div>
+        </div>
+
+        <div class="theory-grid">
+          <article class="theory-card">
+            <span class="theory-num">1</span>
+            <h3>音名和唱名</h3>
+            <p>同一個音有兩種叫法。<strong>音名</strong>用英文字母，是它固定的名字；<strong>唱名</strong>是唱出來時用的音節。</p>
+            <table class="theory-table">
+              <caption class="sr-only">七個白鍵的音名與唱名對照</caption>
+              <tr><th scope="row">音名</th><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B</td></tr>
+              <tr><th scope="row">唱名</th><td>Do</td><td>Re</td><td>Mi</td><td>Fa</td><td>Sol</td><td>La</td><td>Si</td></tr>
+            </table>
+            <p>白鍵只有這七個名字，唱完 Si 又回到 Do，一直重複。</p>
+            <button class="theory-play" type="button" data-theory-demo="names">▶ 聽 Do 到 Si</button>
+          </article>
+
+          <article class="theory-card">
+            <span class="theory-num">2</span>
+            <h3>八度：同一個名字，高一層</h3>
+            <p>從一個 Do 到下一個 Do 的距離叫<strong>一個八度</strong>。兩個音聽起來很像，只是一高一低，因為高的那個每秒振動的次數剛好是兩倍。</p>
+            <p>音名後面的數字代表第幾組：C3、C4、C5 都是 Do。鋼琴正中間的 C4 叫<strong>中央 C</strong>。男生唱女生的歌時，常常就是低一個八度唱。</p>
+            <button class="theory-play" type="button" data-theory-demo="octave">▶ 聽 C3、C4、C5</button>
+          </article>
+
+          <article class="theory-card">
+            <span class="theory-num">3</span>
+            <h3>半音和全音</h3>
+            <p>鋼琴上<strong>緊鄰的兩個鍵</strong>（黑鍵也算）差一個<strong>半音</strong>，這是最小的一步。兩個半音合起來是一個<strong>全音</strong>。</p>
+            <p>Do 和 Re 中間夾著一個黑鍵，所以是全音。Mi 和 Fa、Si 和 Do 中間沒有黑鍵，所以只差半音。黑鍵的名字是從旁邊的白鍵借來的：升（♯）是高半音，降（♭）是低半音。</p>
+            <div class="theory-plays">
+              <button class="theory-play" type="button" data-theory-demo="whole">▶ 全音：Do → Re</button>
+              <button class="theory-play" type="button" data-theory-demo="half">▶ 半音：Mi → Fa</button>
+              <button class="theory-play" type="button" data-theory-demo="chromatic">▶ 一個八度裡的 12 個半音</button>
+            </div>
+          </article>
+
+          <article class="theory-card">
+            <span class="theory-num">4</span>
+            <h3>音階，還有「key」是什麼</h3>
+            <p>大部分的歌只用七個音，照「全、全、半、全、全、全、半」的間隔排列，叫<strong>大調音階</strong>。從 C 開始剛好全部是白鍵，這就是 C 大調（C key）。</p>
+            <p>從別的音開始、照同樣的間隔排，旋律聽起來一樣，只是整體變高或變低。這就是<strong>升 key、降 key</strong>：把整首歌平移幾個半音。KTV 按一次「升 key」就是全部往右移一個鍵。</p>
+            <div class="theory-plays">
+              <button class="theory-play" type="button" data-theory-demo="scaleC">▶ C 大調音階</button>
+              <button class="theory-play" type="button" data-theory-demo="scaleD">▶ 升 2 個 key（D 大調）</button>
+            </div>
+            <a class="lesson-link" href="#song-lab">找出適合你的 key <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </section>
