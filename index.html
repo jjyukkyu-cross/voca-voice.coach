@@ -13,6 +13,7 @@
     <script src="pitch.js" defer></script>
     <script src="glide.js" defer></script>
     <script src="progress.js" defer></script>
+    <script src="guide.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -26,10 +27,11 @@
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
         <a href="#learn">學唱歌</a>
+        <a href="#guide">視覺引導</a>
         <a href="#practice">練習工具</a>
         <a href="#progress">我的進步</a>
       </nav>
-      <a class="header-cta" href="#learn">從第一堂開始 <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#guide">從第一堂開始 <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="home">
@@ -41,7 +43,7 @@
             不需要音樂背景。從一口氣、一個音開始，跟著看得懂的步驟，慢慢找到唱歌的自信。
           </p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#learn">開始我的第一堂 <span aria-hidden="true">→</span></a>
+            <a class="button button-dark" href="#guide">開始我的第一堂 <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#how-it-works">看看怎麼學 <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-note">
@@ -106,7 +108,7 @@
             <p class="lesson-tag">呼吸與放鬆</p>
             <h3>讓聲音有地方<br />好好出發</h3>
             <p class="lesson-description">用簡單的圖解找到放鬆的站姿，練習穩穩吐氣，不再一開口就緊張。</p>
-            <a class="lesson-link" href="#practice">認識呼吸練習 <span aria-hidden="true">↗</span></a>
+            <a class="lesson-link" href="#guide" data-guide-open="breath">認識呼吸練習 <span aria-hidden="true">↗</span></a>
             <div class="breath-illustration" aria-hidden="true"><span></span><span></span><span></span><i>呼 —</i></div>
           </article>
           <article class="lesson-card lesson-lilac">
@@ -122,10 +124,129 @@
             <p class="lesson-tag">唱得更舒服</p>
             <h3>不用硬撐，<br />你的聲音有自己的路</h3>
             <p class="lesson-description">了解高音、低音的感覺，學會用舒服的方式唱出每一句歌。</p>
-            <a class="lesson-link" href="#song-lab">探索你的音域 <span aria-hidden="true">↗</span></a>
+            <a class="lesson-link" href="#guide" data-guide-open="mix">認識換聲與混聲 <span aria-hidden="true">↗</span></a>
             <div class="range-illustration" aria-hidden="true"><span></span><i>低</i><i>高</i></div>
           </article>
         </div>
+      </section>
+
+      <section class="guide-section section-wrap" id="guide">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> 視覺引導</p>
+            <h2>看得見的發力，<br /><span class="highlight">身體才學得會。</span></h2>
+          </div>
+          <p class="section-intro">「用丹田」「喉嚨打開」聽起來很抽象。這裡把三個最關鍵的技巧畫成會動的圖，搭配做得到的體感，照著做就好。</p>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="視覺引導課程">
+          <button class="guide-tab" type="button" role="tab" id="guide-tab-breath" data-guide-tab="breath" aria-controls="guide-panel-breath" aria-selected="true"><span>01</span>腹式呼吸與核心支撐</button>
+          <button class="guide-tab" type="button" role="tab" id="guide-tab-throat" data-guide-tab="throat" aria-controls="guide-panel-throat" aria-selected="false" tabindex="-1"><span>02</span>喉位放鬆與共鳴腔</button>
+          <button class="guide-tab" type="button" role="tab" id="guide-tab-mix" data-guide-tab="mix" aria-controls="guide-panel-mix" aria-selected="false" tabindex="-1"><span>03</span>混聲與聲帶閉合</button>
+        </div>
+
+        <div class="guide-panel" role="tabpanel" id="guide-panel-breath" aria-labelledby="guide-tab-breath">
+          <div class="guide-visual">
+            <div class="guide-visual-top"><span>吸氣時，身體哪裡在動</span><span class="demo-chip">示意圖</span></div>
+            <svg class="guide-svg" id="guide-breath-svg" viewBox="0 0 320 300" role="img" aria-label="軀幹示意圖：吸氣時肋骨往兩側撐開、橫膈膜下降、腹部鼓起；吐氣時下腹往內收。"></svg>
+            <div class="guide-pacer">
+              <div class="guide-pacer-now"><strong id="guide-breath-phase" role="status">準備</strong><span class="guide-count" id="guide-breath-count" aria-hidden="true"></span></div>
+              <p id="guide-breath-text" role="status"></p>
+              <button class="button button-dark" type="button" id="guide-breath-toggle">跟著呼吸</button>
+            </div>
+          </div>
+          <div class="guide-text">
+            <h3>讓氣息有穩定的底座，告別胸式呼吸</h3>
+            <p class="guide-lead">唱歌的力氣不是來自喉嚨，而是來自吐氣的控制。吸氣時讓肋骨和肚子往外，吐氣時用下腹慢慢把氣送出去。</p>
+            <h4>怎麼做</h4>
+            <ol>
+              <li>站直，一手放在肋骨側邊，一手放在肚臍下方。</li>
+              <li>吸氣 4 秒：兩隻手都應該被往外推。</li>
+              <li>發「嘶—」吐氣 8 秒：肚子上的手慢慢往內，肋骨上的手盡量留在外面。</li>
+            </ol>
+            <h4>應該有的感覺</h4>
+            <ul class="guide-feel">
+              <li>像腰間套著一個游泳圈，吸氣時把它整圈撐開。</li>
+              <li>吐氣時下腹像在慢慢擠牙膏，「嘶」的聲音粗細一致。</li>
+            </ul>
+            <h4>常見卡關</h4>
+            <ul class="guide-watch">
+              <li>吸氣時肩膀聳起、胸口抬高：這是胸式呼吸，氣很快就用完。</li>
+              <li>一開始吐氣肋骨就塌下去：氣會一次衝出來，聲音不穩。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-panel" role="tabpanel" id="guide-panel-throat" aria-labelledby="guide-tab-throat" hidden>
+          <div class="guide-visual">
+            <div class="guide-visual-top"><span>喉嚨裡的空間</span><span class="demo-chip">示意圖</span></div>
+            <svg class="guide-svg" id="guide-throat-svg" viewBox="0 0 320 300" role="img" aria-label="口腔與喉頭示意圖：打呵欠時軟顎抬起、舌頭放平、喉頭下降。"></svg>
+            <div class="guide-control">
+              <label for="guide-throat-slider">拖曳看看：喉嚨空間</label>
+              <input class="glide-slider" id="guide-throat-slider" type="range" min="0" max="100" value="20" />
+              <div class="guide-scale"><span>擠住</span><span>呵欠的開頭</span><span>打到底</span></div>
+            </div>
+            <div class="guide-readout" role="status"><strong id="guide-throat-title"></strong><p id="guide-throat-text"></p></div>
+          </div>
+          <div class="guide-text">
+            <h3>高音不擠喉嚨，音色不再扁</h3>
+            <p class="guide-lead">唱高音時喉嚨會不自覺往上擠，空間變小，聲音就又緊又扁。打呵欠剛開始的那一瞬間，喉嚨會自己打開，我們借用那個動作。</p>
+            <h4>怎麼做</h4>
+            <ol>
+              <li>假裝快要打呵欠，但嘴巴不用張很大。停在「剛要打」的位置。</li>
+              <li>維持這個空間，輕輕發「喔—」。</li>
+              <li>用手指輕碰喉結（女生是同一個位置的小突起）：發聲時它不應該往上跑。</li>
+            </ol>
+            <h4>應該有的感覺</h4>
+            <ul class="guide-feel">
+              <li>口腔後上方涼涼的，像含著一顆小球或一口熱湯。</li>
+              <li>聲音變圓、變寬，喉嚨周圍沒有在用力。</li>
+            </ul>
+            <h4>常見卡關</h4>
+            <ul class="guide-watch">
+              <li>呵欠打到底、舌根往下壓：聲音會悶住，像含著東西說話。</li>
+              <li>下巴往前頂或咬緊：先用手輕托下巴，讓它自然垂下。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-panel" role="tabpanel" id="guide-panel-mix" aria-labelledby="guide-tab-mix" hidden>
+          <div class="guide-visual">
+            <div class="guide-visual-top"><span>聲帶像一條橡皮筋</span><span class="demo-chip">示意圖</span></div>
+            <svg class="guide-svg" id="guide-folds-svg" viewBox="0 0 320 300" role="img" aria-label="聲帶示意圖：音越高，聲帶拉得越長越薄；閉合程度決定聲音是漏氣、剛好還是擠壓。"></svg>
+            <div class="guide-control">
+              <label for="guide-pitch-slider">音高：低 → 高</label>
+              <input class="glide-slider" id="guide-pitch-slider" type="range" min="0" max="100" value="15" />
+              <label for="guide-closure-slider">聲帶閉合：漏氣 → 擠壓</label>
+              <input class="glide-slider" id="guide-closure-slider" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="guide-readout" role="status"><strong id="guide-pitch-title"></strong><p id="guide-pitch-text"></p></div>
+            <div class="guide-readout" role="status"><strong id="guide-closure-title"></strong><p id="guide-closure-text"></p></div>
+          </div>
+          <div class="guide-text">
+            <h3>把胸聲和頭聲接起來，消除斷層</h3>
+            <p class="guide-lead">低音到高音之間有一段「換聲區」，很多人唱到這裡會破音或突然變假音。原因是聲帶該拉長變薄時，還在用低音的厚度硬撐。</p>
+            <h4>怎麼做</h4>
+            <ol>
+              <li>用「嗚—」從低音連續滑到高音，像警報聲。音量保持小小的。</li>
+              <li>快到卡住的地方時，不要加大音量，讓聲音自己變輕。</li>
+              <li>滑順之後換成「喔」「啊」。唱「啊」往上時，嘴型慢慢往「喔」靠。</li>
+            </ol>
+            <h4>應該有的感覺</h4>
+            <ul class="guide-feel">
+              <li>震動感從胸口慢慢往上搬到臉、再到頭頂，中間沒有「喀」一下。</li>
+              <li>高音比想像中省力，像把橡皮筋拉長，而不是用力彈它。</li>
+            </ul>
+            <h4>常見卡關</h4>
+            <ul class="guide-watch">
+              <li>越高越大聲、脖子青筋浮起：這是把胸聲硬推上去。</li>
+              <li>一換聲就變成氣音：聲帶鬆開了，先用小音量練到不漏氣。</li>
+            </ul>
+            <a class="lesson-link guide-cta" href="#glide">用滑音遊戲實際練一次 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <p class="guide-safety">這些是幫助理解的簡化示意圖，不是精確的解剖圖。練習時如果喉嚨痛、沙啞或頭暈，請先停下來休息。</p>
       </section>
 
       <section class="coach-section" id="practice">

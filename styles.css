@@ -646,3 +646,81 @@ body {
 .achievement-badge.is-locked > i { background: #e4dff2; color: #a69fbb; }
 .achievement-badge.is-locked strong { color: #8a8494; }
 .progress-link { display: inline-block; margin-top: 18px; }
+
+/* ---------- 視覺引導 ---------- */
+.guide-section { padding-top: 20px; padding-bottom: 90px; }
+.guide-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.guide-tab { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid #e5e0f2; border-radius: 30px; background: #fff; color: #696571; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.guide-tab span { color: #a69fbb; font-size: 10px; font-variant-numeric: tabular-nums; }
+.guide-tab:hover { border-color: #b9acec; }
+.guide-tab[aria-selected="true"] { background: #7964d9; border-color: #7964d9; color: #fff; }
+.guide-tab[aria-selected="true"] span { color: #d9d2f8; }
+
+.guide-panel { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: 44px; align-items: start; background: linear-gradient(120deg, #f0eef9, #e9e5f6); border: 1px solid #e5e0f2; border-radius: 17px; padding: 34px 40px; }
+.guide-panel[hidden] { display: none; }
+
+.guide-visual { background: #fffdfa; border-radius: 12px; padding: 18px 20px 18px; box-shadow: 0 13px 32px rgba(67, 51, 110, .1); }
+.guide-visual-top { display: flex; align-items: center; justify-content: space-between; color: #65616c; font-size: 11px; font-weight: 700; }
+.guide-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 8px auto 4px; }
+
+.guide-pacer { text-align: center; }
+.guide-pacer-now { display: flex; align-items: baseline; justify-content: center; gap: 10px; min-height: 34px; }
+.guide-pacer-now strong { color: #5a4ba8; font-size: 15px; }
+.guide-count { color: #7964d9; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 1ch; }
+.guide-pacer p { margin: 6px auto 14px; min-height: 3.6em; max-width: 330px; color: #4b4754; font-size: 12px; line-height: 1.8; }
+.guide-pacer .button { min-height: 42px; font-size: 12px; padding: 0 26px; }
+
+.guide-control label { display: block; margin-top: 10px; color: #65616c; font-size: 11px; font-weight: 700; }
+.guide-control .glide-slider { margin: 12px 0 8px; }
+.guide-scale { display: flex; justify-content: space-between; color: #a09ba4; font-size: 10px; }
+.guide-scale span:nth-child(2) { color: #5a4ba8; font-weight: 700; margin-left: 22%; }
+.guide-readout { margin-top: 12px; padding: 11px 14px; background: #f5f2fd; border-radius: 9px; min-height: 5.6em; }
+.guide-readout strong { color: #5a4ba8; font-size: 13px; }
+.guide-readout p { margin: 4px 0 0; color: #4b4754; font-size: 12px; line-height: 1.75; }
+
+.guide-text h3 { margin: 4px 0 10px; font-size: 22px; line-height: 1.5; letter-spacing: -.03em; }
+.guide-lead { margin: 0 0 6px; color: #5d5966; font-size: 12px; line-height: 1.9; }
+.guide-text h4 { margin: 18px 0 6px; color: #7466ad; font-size: 11px; letter-spacing: .08em; }
+.guide-text ol, .guide-text ul { margin: 0; padding-left: 19px; color: #3f3b47; font-size: 12px; line-height: 1.95; }
+.guide-text ul { list-style: none; padding-left: 0; }
+.guide-text ul li { position: relative; padding-left: 19px; }
+.guide-text ul li::before { position: absolute; left: 0; font-weight: 800; }
+.guide-feel li::before { content: "✓"; color: #8fb53a; }
+.guide-watch li::before { content: "!"; color: #e07a5f; left: 4px; }
+.guide-cta { margin-top: 20px; font-size: 12px; }
+.guide-safety { margin: 14px 4px 0; color: #8e8994; font-size: 10px; line-height: 1.8; }
+
+.g-skin { fill: #f3effc; stroke: #d9d2f1; stroke-width: 2; }
+.g-lung { fill: #cfc4f5; }
+.g-belly { fill: #e3f2a8; }
+.g-diaphragm { fill: none; stroke: #7964d9; stroke-width: 5; stroke-linecap: round; }
+.g-leader { stroke: #c9c3d6; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.g-tick { stroke: #c9c3d6; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.g-measure { stroke: #b9acec; stroke-width: 2; stroke-linecap: round; }
+.g-label { fill: #6f6a78; font-size: 11px; font-weight: 700; }
+.g-label-strong { fill: #5a4ba8; }
+.g-label-warm { fill: #c9603f; }
+.g-caption { fill: #a09ba4; font-size: 10px; }
+.g-mouth { fill: #4a3350; }
+.g-throat-hole { fill: #1f1626; }
+.g-palate { fill: none; stroke: #e58fa0; stroke-width: 7; stroke-linecap: round; }
+.g-uvula { fill: #e58fa0; }
+.g-tongue { fill: #ee8b9d; }
+.g-teeth { fill: #fffdfa; }
+.g-lips { fill: none; stroke: #ee806b; stroke-width: 8; }
+.g-larynx { fill: #a79bd0; }
+.g-larynx.is-good { fill: #7964d9; }
+.g-air { fill: #2a2233; }
+
+@media (max-width: 900px) {
+  .guide-panel { gap: 28px; padding: 28px 26px; }
+}
+@media (max-width: 760px) {
+  .guide-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .guide-section { padding-bottom: 64px; }
+  .guide-panel { padding: 20px 16px; }
+  .guide-tab { padding: 10px 13px; font-size: 11px; }
+  .guide-text h3 { font-size: 19px; }
+}
