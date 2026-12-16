@@ -15,6 +15,7 @@
     <script src="progress.js" defer></script>
     <script src="guide.js" defer></script>
     <script src="diagnose.js" defer></script>
+    <script src="song.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -31,6 +32,7 @@
         <a href="#guide">視覺引導</a>
         <a href="#practice">語音診斷</a>
         <a href="#glide">滑音遊戲</a>
+        <a href="#song-lab">歌曲跟唱</a>
         <a href="#progress">我的進步</a>
       </nav>
       <a class="header-cta" href="#guide">從第一堂開始 <span aria-hidden="true">↗</span></a>
@@ -333,31 +335,34 @@
 
       <section class="song-section section-wrap" id="song-lab">
         <div class="song-heading">
-          <div><p class="eyebrow"><span class="eyebrow-dot"></span> 從你喜歡的歌開始</p><h2>把喜歡的唱法，<br /><span class="highlight">拆成你做得到的小步驟。</span></h2></div>
-          <p>貼上影片或音檔連結，了解歌曲唱法、練習舒服音域和合適 key。分析功能尚未提供；現在可以先看看流程示意。</p>
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> 從你喜歡的歌開始</p><h2>找到適合你的 key，<br /><span class="highlight">再一句一句跟上去。</span></h2></div>
+          <p>上傳喜歡的歌手清唱或人聲明顯的片段，網站會量出這首歌的音域，對照你的舒適音域推薦 key，再帶你逐句跟唱、比對旋律。</p>
         </div>
         <div class="song-tool">
           <div class="song-form">
-            <div class="song-form-heading"><span class="form-step">01</span><div><h3>放入一首你喜歡的歌</h3><p>貼上公開影片網址，或選擇裝置中的音檔</p></div></div>
-            <label class="field-label" for="song-url">影片網址</label>
-            <div class="url-field"><span aria-hidden="true">↗</span><input id="song-url" type="url" placeholder="https://…" autocomplete="url" /><button type="button" id="analyze-song">查看示意</button></div>
-            <div class="form-or"><span>或</span></div>
-            <label class="upload-field" for="song-file"><span class="upload-icon" aria-hidden="true">↑</span><span><strong>選擇一個音檔</strong><small id="file-name">音檔僅在此頁面顯示，不會上傳</small></span><span class="upload-arrow">＋</span></label>
-            <input class="sr-only" id="song-file" type="file" accept="audio/*" />
-            <p class="form-notice" id="song-notice" role="status">尚未連接歌曲分析服務；網址與音檔不會傳送或分析。</p>
+            <div class="song-form-heading"><span class="form-step">01</span><div><h3>放入一首你喜歡的歌</h3><p>mp3、wav、m4a 都可以，只分析前 90 秒</p></div></div>
+            <label class="upload-field" for="song-file"><span class="upload-icon" aria-hidden="true">↑</span><span><strong id="song-file-name">選擇一個音檔</strong><small>音檔只在你的瀏覽器裡分析，不會上傳</small></span><span class="upload-arrow" aria-hidden="true">＋</span></label>
+            <input class="sr-only" id="song-file" type="file" accept="audio/*,video/mp4" />
+            <p class="song-status" id="song-status" role="status">還沒有選擇音檔。不一定要清唱，但人聲要夠突出才量得準。</p>
+            <details class="song-help">
+              <summary>哪種音檔適合？</summary>
+              <ul>
+                <li><strong>最準：</strong>清唱。</li>
+                <li><strong>通常可以：</strong>人聲加一把吉他或鋼琴的不插電（acoustic）版本。</li>
+                <li><strong>多半不準：</strong>有鼓、貝斯、合聲的一般錄音室版本，程式會把樂器當成歌聲。</li>
+              </ul>
+              <p><strong>怎麼知道量對了？</strong>分析完到下面的逐句跟唱按「聽旋律」。聽起來和原唱是同一段旋律，就可以用；旋律亂跳，就是被伴奏干擾了。</p>
+              <p><strong>想用一般的歌：</strong>先用免費的人聲分離工具（搜尋「vocal remover」）取出只有人聲的音軌，再上傳那個檔案；或找這首歌的清唱、acoustic 版本。</p>
+              <p>YouTube 等影片網址無法直接分析（瀏覽器取不到影片的聲音），請使用你自己有的音檔。</p>
+            </details>
+
+            <div class="song-form-heading song-step-two"><span class="form-step">02</span><div><h3>測量你的舒適音域</h3><p>10 秒，用「啊—」從舒服的最低音滑到最高音</p></div></div>
+            <button class="button button-dark" type="button" id="range-measure">測量我的音域</button>
+            <p class="song-status" id="range-status" role="status"></p>
           </div>
           <div class="song-results">
-            <div class="results-top"><span>唱法拆解示意</span><span class="demo-chip">示範資料</span></div>
-            <div class="song-example">
-              <div class="album-art" aria-hidden="true"><span>♪</span><i></i><b></b></div>
-              <div><strong>歌曲唱法小抄</strong><small>示意內容 · 並非連結分析結果</small></div>
-            </div>
-            <div class="result-divider"></div>
-            <div class="recommendations">
-              <div class="recommendation"><span class="recommend-icon comfort-icon" aria-hidden="true">⌁</span><div><small>舒服音域</small><strong>依你的聲音找到</strong></div><span class="locked-label">需錄音分析</span></div>
-              <div class="recommendation"><span class="recommend-icon key-icon" aria-hidden="true">♯</span><div><small>合適的 Key</small><strong>找到不必硬撐的調</strong></div><span class="locked-label">需錄音分析</span></div>
-            </div>
-            <p class="results-note"><span>✳</span> 真正的推薦需要音訊分析，目前尚未開放。</p>
+            <div class="results-top"><span>音域對照與推薦 Key</span></div>
+            <div id="key-result" aria-live="polite"></div>
           </div>
         </div>
       </section>
@@ -385,17 +390,30 @@
         </div>
       </section>
 
-      <section class="follow-section section-wrap">
+      <section class="follow-section section-wrap" id="follow">
         <div class="follow-card">
-          <div class="follow-copy"><span class="follow-kicker">最後，讓喜歡的歌成為你的歌</span><h2>一句一句，<br />唱出自己的樣子。</h2><p>先聽一句、再跟一句。慢慢熟悉旋律，再把自己的聲音放進去。</p><button class="button button-dark" type="button" data-notice="逐句跟唱會先以體驗畫面呈現；歌曲播放與聲音同步功能目前尚未連接。">試試逐句跟唱 <span aria-hidden="true">→</span></button></div>
-          <div class="follow-preview" aria-label="逐句跟唱介面示意">
-            <div class="follow-preview-top"><span>逐句練習</span><span class="demo-chip">流程示意</span></div>
-            <div class="line-lyrics"><span class="line-index">01</span><span>把微風唱進今天</span><span class="line-play" aria-hidden="true">▷</span></div>
-            <div class="line-lyrics inactive"><span class="line-index">02</span><span>讓心情慢慢聽見</span><span class="line-play" aria-hidden="true">▷</span></div>
-            <div class="follow-progress"><span></span></div>
-            <p>示範歌詞為原創範例；目前沒有歌曲播放。</p>
+          <div class="follow-copy">
+            <span class="follow-kicker">逐句跟唱</span>
+            <h2>一句一句，<br />唱出自己的樣子。</h2>
+            <p>先聽一句、再跟一句。紫色是原唱的旋律（已經移到你的 key），唱完會疊上你的聲音：綠色是對上的地方，橘色是偏掉的地方。</p>
+            <div class="phrase-list" id="phrase-list" aria-label="選擇要練的句子"><p class="phrase-empty">上傳歌曲後，這裡會列出切好的句子。<a href="#song-lab">去上傳 ↑</a></p></div>
           </div>
-          <span class="follow-flower" aria-hidden="true">✳</span>
+          <div class="follow-preview">
+            <div class="follow-preview-top"><span>旋律對照</span><strong class="follow-score" id="follow-score"></strong></div>
+            <div class="follow-stage"><canvas id="follow-canvas" role="img" aria-label="原唱旋律與你的音高曲線對照圖"></canvas></div>
+            <div class="follow-key">
+              <button class="key-step" type="button" id="follow-key-down" aria-label="降一個 key">−</button>
+              <span id="follow-key-label" role="status">原 key</span>
+              <button class="key-step" type="button" id="follow-key-up" aria-label="升一個 key">＋</button>
+            </div>
+            <div class="follow-actions">
+              <button class="button button-ghost" type="button" id="follow-original">聽原唱</button>
+              <button class="button button-ghost" type="button" id="follow-melody">聽旋律</button>
+              <button class="button button-dark" type="button" id="follow-sing">換我唱</button>
+            </div>
+            <p class="follow-message" id="follow-message" role="status">還沒有歌曲。</p>
+            <p class="demo-disclaimer">「聽原唱」是原本的 key；「聽旋律」是合成音，已經移到上面顯示的 key。高或低一個八度唱都算對。建議戴耳機。</p>
+          </div>
         </div>
       </section>
     </main>

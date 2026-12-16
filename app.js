@@ -28,26 +28,5 @@ document.querySelectorAll("[data-notice]").forEach((button) => {
   button.addEventListener("click", () => showNotice(button.dataset.notice));
 });
 
-// 滑音遊戲在 glide.js，音高偵測在 pitch.js
-
-const songFile = document.querySelector("#song-file");
-const fileName = document.querySelector("#file-name");
-songFile.addEventListener("change", () => {
-  fileName.textContent = songFile.files.length
-    ? `已選擇：${songFile.files[0].name}（僅顯示於此頁，未上傳）`
-    : "音檔僅在此頁面顯示，不會上傳";
-});
-
-document.querySelector("#analyze-song").addEventListener("click", () => {
-  const url = document.querySelector("#song-url").value.trim();
-  const notice = document.querySelector("#song-notice");
-
-  if (url && !/^https?:\/\//i.test(url)) {
-    notice.textContent = "請輸入以 http:// 或 https:// 開頭的網址；目前不會傳送或分析連結。";
-    return;
-  }
-
-  notice.textContent = url
-    ? "已收到網址作為本頁示意輸入；歌曲分析尚未開放，連結不會傳送或分析。"
-    : "先貼上影片網址或選擇音檔；目前尚未連接分析服務，資料不會上傳。";
-});
+// 其他功能各自在獨立的檔案：pitch.js（音高偵測）、glide.js（滑音遊戲）、progress.js（雷達圖與徽章）、
+// guide.js（視覺引導）、diagnose.js（語音診斷）、song.js（歌曲對照與跟唱）
