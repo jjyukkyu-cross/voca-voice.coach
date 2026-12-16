@@ -14,6 +14,7 @@
     <script src="glide.js" defer></script>
     <script src="progress.js" defer></script>
     <script src="guide.js" defer></script>
+    <script src="diagnose.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -28,7 +29,8 @@
       <nav class="primary-nav" id="primary-nav" aria-label="主要導覽">
         <a href="#learn">學唱歌</a>
         <a href="#guide">視覺引導</a>
-        <a href="#practice">練習工具</a>
+        <a href="#practice">語音診斷</a>
+        <a href="#glide">滑音遊戲</a>
         <a href="#progress">我的進步</a>
       </nav>
       <a class="header-cta" href="#guide">從第一堂開始 <span aria-hidden="true">↗</span></a>
@@ -252,19 +254,36 @@
       <section class="coach-section" id="practice">
         <div class="coach-inner section-wrap">
           <div class="coach-copy">
-            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> 陪你練，不給你壓力</p>
-            <h2>每次開口，<br />都更懂自己的聲音。</h2>
-            <p>想知道哪裡唱得不一樣？未來可以透過錄音診斷和白話回饋，讓每次練習都更有方向。</p>
-            <button class="button button-lime" type="button" data-notice="目前是體驗示意，錄音診斷尚未開放；你的麥克風不會被啟用。">看看錄音診斷 <span aria-hidden="true">→</span></button>
-            <p class="availability-note"><span class="status-dot"></span> 錄音診斷目前尚未連接音訊分析服務</p>
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> 語音診斷</p>
+            <h2>說出卡關的地方，<br />找到適合你的解法。</h2>
+            <p>錄一段歌聲，再用自己的話說說哪裡不順。網站會量出你的音高數據，對照你的描述，列出可能的原因、練習方法，以及 VBS 頻道上的相關教學。</p>
+            <ol class="diag-steps">
+              <li>清唱一小段你覺得卡住的地方（或上傳音檔）</li>
+              <li>寫下感覺，例如「高音上不去、聲音很扁」</li>
+              <li>看建議，挑一個順手的方法開始練</li>
+            </ol>
+            <p class="availability-note"><span class="status-dot"></span> 錄音只在你的瀏覽器裡分析，不會上傳</p>
           </div>
-          <div class="feedback-card">
-            <div class="feedback-head"><span class="feedback-avatar">v.</span><div><strong>練習回饋示意</strong><small>不是你的錄音分析結果</small></div><span class="demo-chip">體驗畫面</span></div>
-            <div class="feedback-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="feedback-quote"><span class="quote-mark">“</span><p>你這句的尾音有點急，試著慢慢吐氣，讓聲音多停留一下。</p></div>
-            <div class="feedback-footer"><span>把技巧說得簡單，練習更安心</span><span aria-hidden="true">✳</span></div>
+          <div class="feedback-card diag-form">
+            <div class="feedback-head"><span class="feedback-avatar">v.</span><div><strong>我的歌聲診斷</strong><small>錄音和描述，至少填一項</small></div></div>
+
+            <p class="diag-label"><span>1</span> 歌聲（建議清唱，有伴奏會不準）</p>
+            <div class="diag-audio-row">
+              <button class="button button-dark" type="button" id="diag-record">開始錄音</button>
+              <label class="button button-ghost" for="diag-file">上傳音檔</label>
+              <input class="sr-only" id="diag-file" type="file" accept="audio/*,video/mp4" />
+            </div>
+            <audio id="diag-audio" controls hidden></audio>
+            <p class="diag-status" id="diag-audio-status" role="status">還沒有錄音。可以跳過這步，只靠描述判斷。</p>
+
+            <label class="diag-label" for="diag-text"><span>2</span> 你覺得哪裡卡住？</label>
+            <textarea id="diag-text" rows="3" placeholder="例：副歌的高音上不去，硬唱聲音會很扁，唱完喉嚨很緊。"></textarea>
+            <div class="diag-chips" id="diag-chips" aria-label="常見問題，點一下加入描述"></div>
+
+            <button class="button button-dark diag-run" type="button" id="diag-run">開始診斷 <span aria-hidden="true">→</span></button>
           </div>
         </div>
+        <div class="diag-results section-wrap" id="diag-results" aria-live="polite"></div>
       </section>
 
       <section class="play-section section-wrap" id="glide">

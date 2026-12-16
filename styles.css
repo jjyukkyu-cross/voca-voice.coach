@@ -724,3 +724,67 @@ body {
   .guide-tab { padding: 10px 13px; font-size: 11px; }
   .guide-text h3 { font-size: 19px; }
 }
+
+/* ---------- 語音診斷 ---------- */
+.coach-inner { align-items: start; }
+.diag-steps { margin: 0 0 6px; padding-left: 18px; color: #c4c0ca; font-size: 12px; line-height: 2.1; max-width: 390px; }
+.availability-note .status-dot { background: #b8d86a; }
+
+.diag-form { transform: none; padding: 22px 24px 22px; }
+.diag-label { display: flex; align-items: center; gap: 8px; margin: 18px 0 9px; color: #4b4754; font-size: 12px; font-weight: 700; }
+.diag-label span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #f2effc; color: #7966d0; font-size: 10px; font-weight: 800; }
+.diag-audio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.diag-audio-row .button { min-height: 42px; font-size: 12px; gap: 8px; }
+#diag-record.is-recording { background: #d9655a; }
+#diag-record.is-recording::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: #fff; }
+.diag-audio-row:has(#diag-file:focus-visible) label { outline: 3px solid #8a73f1; outline-offset: 4px; }
+.diag-audio-row:has(#diag-file:disabled) label { opacity: .5; pointer-events: none; }
+#diag-audio { display: block; width: 100%; height: 36px; margin-top: 12px; }
+#diag-audio[hidden] { display: none; }
+.diag-status { margin: 10px 0 0; min-height: 1.7em; color: #77737d; font-size: 11px; line-height: 1.7; }
+
+#diag-text { display: block; width: 100%; padding: 11px 13px; border: 1px solid #e5e1e9; border-radius: 9px; background: #fff; color: #302d35; font: inherit; font-size: 13px; line-height: 1.7; resize: vertical; }
+#diag-text:focus-visible { outline: 3px solid #8a73f1; outline-offset: 2px; }
+#diag-text::placeholder { color: #aaa5b1; }
+.diag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.diag-chip { padding: 6px 11px; border: 1px solid #e0daf2; border-radius: 20px; background: #f7f5fd; color: #5a4ba8; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.diag-chip:hover { background: #ece7fb; border-color: #b9acec; }
+.diag-run { width: 100%; margin-top: 18px; font-size: 13px; }
+
+.diag-results { padding-bottom: 76px; margin-top: -30px; }
+.diag-results:empty { display: none; }
+.diag-note { margin-top: 14px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.12); border-radius: 13px; background: rgba(255,255,255,.06); color: #e4e0ea; }
+.diag-note strong { display: block; font-size: 14px; }
+.diag-note p { margin: 6px 0 0; color: #c4c0ca; font-size: 12px; line-height: 1.85; max-width: 720px; }
+.diag-note ul { margin: 8px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.95; }
+.diag-note .diag-fine { color: #a7a2b0; font-size: 11px; }
+.diag-heading { margin: 30px 0 0; color: #fff; font-size: 20px; }
+.diag-heading small { display: block; margin-top: 6px; color: #c4c0ca; font-size: 12px; font-weight: 400; line-height: 1.8; }
+.diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 14px; }
+
+.diag-card { display: flex; flex-direction: column; padding: 20px 20px 18px; border-radius: 13px; background: #fcfaf6; color: #302d35; }
+.diag-card h4 { margin: 0; font-size: 16px; line-height: 1.5; }
+.diag-evidence { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.diag-evidence span { padding: 4px 8px; border-radius: 20px; background: #f0edf8; color: #6452bd; font-size: 10px; font-weight: 700; }
+.diag-evidence span.is-heard { background: #eef6d3; color: #55681c; }
+.diag-why { margin: 12px 0 0; color: #4b4754; font-size: 12px; line-height: 1.85; }
+.diag-card h5 { margin: 16px 0 6px; color: #7466ad; font-size: 11px; letter-spacing: .04em; }
+.diag-card ul { margin: 0; padding-left: 17px; font-size: 12px; line-height: 1.9; }
+.diag-caution { margin: 10px 0 0; padding: 8px 11px; border-radius: 8px; background: #fdeee8; color: #9a4a33; font-size: 11px; line-height: 1.7; }
+.diag-lesson { display: inline-flex; gap: 6px; margin-top: 12px; color: #6452bd; font-size: 12px; font-weight: 700; }
+.diag-lesson:hover { text-decoration: underline; }
+.diag-vbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.diag-vbs a { padding: 7px 11px; border: 1px solid #f0c9bf; border-radius: 20px; background: #fff; color: #b5472f; font-size: 11px; font-weight: 700; transition: background .15s ease; }
+.diag-vbs a:hover { background: #fdeee8; }
+
+.diag-more { margin-top: 14px; color: #c4c0ca; font-size: 12px; }
+.diag-more summary { cursor: pointer; font-weight: 700; }
+.diag-more pre { margin: 10px 0 0; padding: 14px 16px; max-height: 260px; overflow: auto; border-radius: 9px; background: rgba(0,0,0,.25); color: #e4e0ea; font: 11px/1.8 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+.diag-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 14px; }
+.diag-actions .button { min-height: 42px; font-size: 12px; }
+.diag-claude .diag-lesson { margin-top: 0; color: #d7f47b; }
+
+@media (max-width: 650px) {
+  .diag-results { padding-bottom: 62px; margin-top: -24px; }
+  .diag-form { padding: 18px 17px; }
+}
