@@ -788,3 +788,58 @@ body {
   .diag-results { padding-bottom: 62px; margin-top: -24px; }
   .diag-form { padding: 18px 17px; }
 }
+
+/* ---------- 歌曲對照與逐句跟唱 ---------- */
+.song-form-heading h3 { font-size: 15px; }
+.song-form-heading p { font-size: 11px; }
+.song-step-two { margin-top: 26px; padding-top: 22px; border-top: 1px solid #eeebef; margin-bottom: 16px; }
+.upload-field strong { font-size: 12px; word-break: break-all; }
+.upload-field small { font-size: 10px; }
+.song-form:has(#song-file:focus-visible) .upload-field { outline: 3px solid #8a73f1; outline-offset: 3px; }
+.song-status { margin: 12px 0 0; min-height: 1.8em; color: #4b4754; font-size: 12px; line-height: 1.8; }
+.song-form .form-notice { font-size: 10px; }
+.song-form .button { min-height: 42px; font-size: 12px; }
+.results-top { font-size: 12px; }
+
+.key-empty { margin: 18px 0 0; color: #77737d; font-size: 12px; line-height: 1.9; }
+.key-big { margin: 16px 0 18px; color: #2d2936; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.key-big small { display: block; color: #7466ad; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.key-row { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 12px; color: #4b4754; font-size: 11px; }
+.key-row span { font-weight: 700; }
+.key-row b { color: #6f6a78; font-weight: 600; font-variant-numeric: tabular-nums; }
+.key-track { position: relative; height: 12px; border-radius: 8px; background: #fff; }
+.key-track i { position: absolute; top: 0; bottom: 0; border-radius: 8px; }
+.key-track .is-user { background: #b8d86a; }
+.key-track .is-song { background: #c9c3d6; }
+.key-track .is-moved { background: #8b75e3; }
+.key-note { margin: 18px 0 0; color: #3f3b47; font-size: 12px; line-height: 1.9; }
+.key-fine { margin: 10px 0 0; color: #8e8994; font-size: 10px; line-height: 1.7; }
+
+.follow-card { align-items: start; }
+.follow-copy p { font-size: 12px; line-height: 1.9; }
+.phrase-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.phrase-empty { margin: 0; color: #5d6652; }
+.phrase-empty a { text-decoration: underline; font-weight: 700; }
+.phrase-chip { padding: 8px 12px; border: 1px solid #cfdcbd; border-radius: 10px; background: rgba(255,255,255,.7); color: #3d4533; font-size: 12px; font-weight: 700; text-align: left; cursor: pointer; }
+.phrase-chip small { display: block; margin-top: 2px; color: #7a8568; font-size: 10px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.phrase-chip:hover { background: #fff; }
+.phrase-chip.is-current { background: #2d2936; border-color: #2d2936; color: #fff; }
+.phrase-chip.is-current small { color: #c4c0ca; }
+
+.follow-preview-top { font-size: 12px; font-weight: 700; color: #615d69; }
+.follow-score { color: #5a4ba8; font-size: 16px; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.follow-stage { height: 170px; margin-top: 10px; border-radius: 8px; background: #fbfaff; overflow: hidden; }
+#follow-canvas { display: block; width: 100%; height: 100%; }
+.follow-key { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; color: #4b4754; font-size: 12px; font-weight: 700; }
+.follow-key span { min-width: 7em; text-align: center; }
+.key-step { width: 30px; height: 30px; border: 1px solid #d9d2f1; border-radius: 50%; background: #fff; color: #5a4ba8; font-size: 16px; line-height: 1; cursor: pointer; }
+.key-step:disabled { opacity: .45; cursor: default; }
+.follow-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.follow-actions .button { flex: 1 1 auto; min-height: 42px; font-size: 12px; padding: 0 14px; }
+.follow-message { margin: 12px 0 0; min-height: 3.6em; color: #3f3b47; font-size: 12px; line-height: 1.8; }
+.follow-preview .demo-disclaimer { font-size: 10px; line-height: 1.7; }
+
+.song-help { margin-top: 12px; color: #4b4754; font-size: 12px; line-height: 1.85; }
+.song-help summary { color: #6452bd; font-weight: 700; cursor: pointer; }
+.song-help ul { margin: 8px 0 0; padding-left: 18px; }
+.song-help p { margin: 8px 0 0; }
