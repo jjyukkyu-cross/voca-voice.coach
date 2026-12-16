@@ -843,3 +843,67 @@ body {
 .song-help summary { color: #6452bd; font-weight: 700; cursor: pointer; }
 .song-help ul { margin: 8px 0 0; padding-left: 18px; }
 .song-help p { margin: 8px 0 0; }
+
+/* ---------- 樂理小教室：鋼琴 ---------- */
+.theory-section { padding-top: 20px; padding-bottom: 80px; }
+.piano-card { background: #fffdfa; border: 1px solid #e7e3dc; border-radius: 15px; padding: 20px 22px 22px; box-shadow: 0 7px 22px rgba(48, 42, 59, .045); }
+.piano-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.piano-toolbar .button { min-height: 38px; font-size: 12px; }
+.piano-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; }
+.piano-labels legend { float: left; margin-right: 8px; padding: 0; color: #65616c; font-size: 12px; font-weight: 700; }
+.piano-labels label { cursor: pointer; }
+.piano-labels input { position: absolute; opacity: 0; pointer-events: none; }
+.piano-labels span { display: inline-block; padding: 6px 11px; border: 1px solid #e5e0f2; border-radius: 20px; background: #fff; color: #696571; font-size: 11px; font-weight: 700; }
+.piano-labels input:checked + span { background: #7964d9; border-color: #7964d9; color: #fff; }
+.piano-labels input:focus-visible + span { outline: 3px solid #8a73f1; outline-offset: 3px; }
+
+.piano-scroll { margin-top: 14px; overflow-x: auto; border-radius: 10px; background: #2d2936; padding: 10px 10px 12px; scrollbar-color: #8b75e3 #3d3848; }
+.piano-scroll:focus-visible { outline: 3px solid #8a73f1; outline-offset: 3px; }
+.piano { position: relative; height: 176px; touch-action: pan-x; user-select: none; -webkit-user-select: none; }
+.piano-key { position: absolute; top: 0; margin: 0; padding: 0; border: 0; cursor: pointer; font: inherit; }
+.piano-key.is-white { width: 38px; height: 176px; border: 1px solid #d9d5e0; border-top: 0; border-radius: 0 0 6px 6px; background: linear-gradient(#fff, #f6f3fa); color: #4b4754; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 9px; }
+.piano-key.is-black { width: 24px; height: 108px; z-index: 2; border-radius: 0 0 5px 5px; background: linear-gradient(#3d3848, #17141d); box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.piano-key.is-middle { background: linear-gradient(#fff, #e8f3b9); }
+.piano-key.is-white:hover { background: #f0edf8; }
+.piano-key.is-down, .piano-key.is-white.is-down { background: #b9acec; }
+.piano-key.is-black.is-down { background: #7964d9; }
+.piano-key.is-sung, .piano-key.is-white.is-sung { background: #b8d86a; }
+.piano-key.is-black.is-sung { background: #8fb53a; }
+.piano-key:focus-visible { outline: 3px solid #ee8b72; outline-offset: -3px; z-index: 3; }
+.key-letter { font-size: 11px; font-weight: 800; }
+.key-solfege { font-size: 10px; color: #7466ad; font-weight: 700; }
+.piano[data-labels="letter"] .key-solfege, .piano[data-labels="solfege"] .key-letter, .piano[data-labels="none"] .key-letter, .piano[data-labels="none"] .key-solfege { display: none; }
+.piano-scroll-hint { margin: 8px 0 0; color: #8e8994; font-size: 10px; text-align: center; }
+
+.piano-readout { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; gap: 10px 26px; margin-top: 14px; padding: 14px 18px; border-radius: 11px; background: #f5f2fd; }
+.piano-readout small { display: block; color: #8e8994; font-size: 10px; }
+.piano-readout strong { color: #5a4ba8; font-size: 18px; font-variant-numeric: tabular-nums; }
+.piano-readout p { margin: 0; color: #4b4754; font-size: 12px; line-height: 1.8; }
+.piano-mic { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.piano-mic .button { min-height: 42px; font-size: 12px; }
+.piano-mic p { margin: 0; flex: 1 1 240px; color: #4b4754; font-size: 12px; line-height: 1.8; }
+
+.theory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.theory-card { position: relative; padding: 24px 26px 22px; border: 1px solid #e5e0f2; border-radius: 15px; background: linear-gradient(120deg, #f0eef9, #e9e5f6); }
+.theory-num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #7964d9; color: #fff; font-size: 12px; font-weight: 800; }
+.theory-card h3 { margin: 12px 0 8px; font-size: 18px; letter-spacing: -.02em; }
+.theory-card p { margin: 0 0 10px; color: #3f3b47; font-size: 12px; line-height: 1.95; }
+.theory-card strong { color: #5a4ba8; }
+.theory-table { width: 100%; margin: 4px 0 12px; border-collapse: separate; border-spacing: 3px; font-size: 12px; text-align: center; }
+.theory-table th { padding: 6px 4px; color: #7466ad; font-size: 10px; font-weight: 700; text-align: left; white-space: nowrap; }
+.theory-table td { padding: 7px 2px; border-radius: 6px; background: #fffdfa; font-weight: 700; }
+.theory-plays { display: flex; flex-wrap: wrap; gap: 7px; }
+.theory-play { padding: 8px 13px; border: 1px solid #d9d2f1; border-radius: 20px; background: #fff; color: #5a4ba8; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s ease; }
+.theory-play:hover { background: #f5f2fd; }
+.theory-card .lesson-link { margin-top: 14px; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .theory-grid { grid-template-columns: 1fr; }
+  .piano-readout { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .piano-readout p { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+  .theory-section { padding-bottom: 60px; }
+  .piano-card { padding: 16px 14px 18px; }
+  .theory-card { padding: 20px 18px; }
+}
